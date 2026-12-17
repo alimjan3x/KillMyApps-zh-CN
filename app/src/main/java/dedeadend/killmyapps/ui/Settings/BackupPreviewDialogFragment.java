@@ -1,6 +1,7 @@
 
 package dedeadend.killmyapps.ui.Settings;
 
+import dedeadend.killmyapps.R;
 import android.app.Dialog;
 import android.content.Context;
 import android.net.Uri;
@@ -42,10 +43,10 @@ public class BackupPreviewDialogFragment extends DialogFragment {
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         binding = DialogBackupPreviewBinding.inflate(getLayoutInflater());
         return new AlertDialog.Builder(requireContext())
-                .setTitle("恢复备份")
+                .setTitle(R.string.backup_restore_title)
                 .setView(binding.getRoot())
-                .setNegativeButton("取消", (dialog, which) -> dismiss())
-                .setPositiveButton("恢复", null)
+                .setNegativeButton(R.string.cancel, (dialog, which) -> dismiss())
+                .setPositiveButton(R.string.restore, null)
                 .create();
     }
 
@@ -74,11 +75,11 @@ public class BackupPreviewDialogFragment extends DialogFragment {
         if (binding == null || loadingStarted)
             return;
         loadingStarted = true;
-        showLoading("正在读取并校验备份…");
+        showLoading(getString(R.string.backup_reading_verify));
         Bundle args = getArguments();
         String uriString = args != null ? args.getString(ARG_BACKUP_URI) : null;
         if (uriString == null) {
-            showError("未选择备份文件。");
+            showError(getString(R.string.backup_none_selected));
             return;
         }
         Uri backupUri = Uri.parse(uriString);
@@ -90,10 +91,10 @@ public class BackupPreviewDialogFragment extends DialogFragment {
             try {
                 loadedBackup = BackupManager.readBackup(appContext, backupUri);
                 if (loadedBackup == null)
-                    error = "无法读取此备份文件。";
+                    error = appContext.getString(R.string.backup_unreadable);
             } catch (Exception e) {
                 error = e.getMessage() == null
-                        ? "无法读取此备份文件。"
+                        ? appContext.getString(R.string.backup_unreadable)
                         : e.getMessage();
             }
             BackupManager.BackupData finalBackup = loadedBackup;
@@ -129,8 +130,8 @@ public class BackupPreviewDialogFragment extends DialogFragment {
         binding.backupPreviewAppVersion.setText(backup.getAppVersion());
         binding.backupPreviewSelectionMode.setText(
                 backup.getSelectionMode() == 0
-                        ? "排除所选应用"
-                        : "仅包含所选应用"
+                        ? getString(R.string.backup_mode_exclude)
+                        : getString(R.string.backup_mode_include)
         );
         binding.backupPreviewPackageCount.setText(String.valueOf(backup.getPackageCount()));
         binding.backupPreviewSettingsCount.setText(String.valueOf(backup.getSettingsCount()));
@@ -171,7 +172,7 @@ public class BackupPreviewDialogFragment extends DialogFragment {
             dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
         }
 
-        showLoading("正在恢复选择与设置…");
+        showLoading(getString(R.string.backup_restoring));
         Context appContext = requireContext().getApplicationContext();
         BackupManager.BackupData selectedBackup = backupData;
 
@@ -181,7 +182,7 @@ public class BackupPreviewDialogFragment extends DialogFragment {
                 BackupManager.restoreBackup(appContext, selectedBackup);
             } catch (Exception e) {
                 error = e.getMessage() == null
-                        ? "无法恢复此备份。"
+                        ? appContext.getString(R.string.backup_restore_failed)
                         : e.getMessage();
             }
             String finalError = error;
@@ -203,7 +204,7 @@ public class BackupPreviewDialogFragment extends DialogFragment {
                 }
                 Bundle result = new Bundle();
                 getParentFragmentManager().setFragmentResult(RESULT_KEY, result);
-                Toast.makeText(appContext, "备份恢复成功", Toast.LENGTH_LONG).show();
+                Toast.makeText(appContext, appContext.getString(R.string.backup_restored), Toast.LENGTH_LONG).show();
                 dismiss();
             });
         });

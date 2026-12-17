@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.ui.Settings;
 
+import dedeadend.killmyapps.R;
 import android.Manifest;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -49,6 +50,7 @@ public class SettingsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         setObservers();
         setListeners();
+        initLanguageSettings();
         getParentFragmentManager().setFragmentResultListener(
                 BackupPreviewDialogFragment.RESULT_KEY,
                 getViewLifecycleOwner(),
@@ -75,6 +77,30 @@ public class SettingsFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    private void initLanguageSettings() {
+        String language = App.settings.getString(App.APP_LANGUAGE, "system");
+        if ("ug".equals(language))
+            binding.languageSettings.check(binding.languageUgOption.getId());
+        else if ("zh".equals(language))
+            binding.languageSettings.check(binding.languageZhOption.getId());
+        else
+            binding.languageSettings.check(binding.languageSystemOption.getId());
+
+        binding.languageSettings.setOnCheckedChangeListener((group, checkedId) -> {
+            String target;
+            if (checkedId == binding.languageZhOption.getId())
+                target = "zh";
+            else if (checkedId == binding.languageUgOption.getId())
+                target = "ug";
+            else
+                target = "system";
+            if (target.equals(App.settings.getString(App.APP_LANGUAGE, "system")))
+                return;
+            App.settings.edit().putString(App.APP_LANGUAGE, target).apply();
+            App.applyAppLanguage();
+        });
     }
 
     private void setObservers() {
@@ -160,11 +186,11 @@ public class SettingsFragment extends Fragment {
                 if (binding.screenOffAutoKillDelaySeekbar.getProgress() != integer)
                     binding.screenOffAutoKillDelaySeekbar.setProgress(integer);
                 if (integer == 0)
-                    binding.screenOffAutoKillDelayText.setText("延迟：关闭");
+                    binding.screenOffAutoKillDelayText.setText(R.string.delay_off);
                 else if (integer == 1)
-                    binding.screenOffAutoKillDelayText.setText("延迟：1 分钟");
+                    binding.screenOffAutoKillDelayText.setText(R.string.delay_one_min);
                 else
-                    binding.screenOffAutoKillDelayText.setText("延迟：" + integer + " 分钟");
+                    binding.screenOffAutoKillDelayText.setText(getString(R.string.delay_minutes, integer));
 
                 if (settingsViewModel.getScreenOffAutoKill().getValue())
                     AutoKillHelper.enableScreenOffKill();
@@ -187,10 +213,10 @@ public class SettingsFragment extends Fragment {
             public void onChanged(Integer integer) {
                 if (binding.scheduledAutoKillTimeSeekbar.getProgress() != integer)
                     binding.scheduledAutoKillTimeSeekbar.setProgress(integer);
-                StringBuilder time = new StringBuilder("约 ");
+                StringBuilder time = new StringBuilder("");
                 time.append(((integer / 2) < 10) ? ("0" + (integer / 2) + ":") : ((integer / 2) + ":"));
                 time.append(((integer % 2) == 0) ? "00" : "30");
-                binding.scheduledAutoKillTimeText.setText(time);
+                binding.scheduledAutoKillTimeText.setText(getString(R.string.scheduled_approx, time.toString()));
                 if (settingsViewModel.getScheduledAutoKill().getValue())
                     AutoKillHelper.enableScheduledKill();
             }
@@ -406,7 +432,7 @@ public class SettingsFragment extends Fragment {
                     Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(urlIntent);
                 } catch (ActivityNotFoundException e) {
-                    CapsuleToast.showInfo(getActivity(), "未找到可用于打开链接的浏览器");
+                    CapsuleToast.showInfo(getActivity(), getString(R.string.browser_not_found));
                 }
             }
         });
@@ -422,7 +448,7 @@ public class SettingsFragment extends Fragment {
                     Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(urlIntent);
                 } catch (ActivityNotFoundException e) {
-                    CapsuleToast.showInfo(getActivity(), "未找到可用于打开链接的浏览器");
+                    CapsuleToast.showInfo(getActivity(), getString(R.string.browser_not_found));
                 }
             }
         });
@@ -453,7 +479,7 @@ public class SettingsFragment extends Fragment {
                 else {
                     binding.screenOffAutoKill.setChecked(false);
                     binding.scheduledAutoKill.setChecked(false);
-                    CapsuleToast.showInfo(getActivity(), "需要通知权限才能让自动清理服务保持运行");
+                    CapsuleToast.showInfo(getActivity(), getString(R.string.notification_permission_needed));
                 }
             });
 
@@ -469,9 +495,9 @@ public class SettingsFragment extends Fragment {
                             String message = "";
                             try {
                                 BackupManager.writeBackup(appContext, uri);
-                                message = "备份已保存";
+                                message = appContext.getString(R.string.backup_saved);
                             } catch (Exception e) {
-                                message = "备份失败：" + e.getMessage();
+                                message = appContext.getString(R.string.backup_failed, String.valueOf(e.getMessage()));
                             } finally {
                                 String finalMessage = message;
                                 App.handler.post(new Runnable() {

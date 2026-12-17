@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.widget;
 
+import dedeadend.killmyapps.App;
 import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.util.QuickActionsHelper;
 
@@ -12,7 +13,7 @@ public class ComboWidget1x1TransparentProvider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "清理并息屏";
+        return App.context.getString(R.string.shortcut_combo_short);
     }
 
     @Override

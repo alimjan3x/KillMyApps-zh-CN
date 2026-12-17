@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.widget;
 
+import dedeadend.killmyapps.App;
 import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.util.QuickActionsHelper;
 
@@ -12,7 +13,7 @@ public class KillAppsWidgetProvider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "准备就绪";
+        return App.context.getString(R.string.widget_ready);
     }
 
     @Override

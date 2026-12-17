@@ -10,6 +10,7 @@ import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
+import androidx.core.os.LocaleListCompat;
 import androidx.room.Room;
 
 import java.util.concurrent.ExecutorService;
@@ -21,6 +22,7 @@ import dedeadend.killmyapps.util.AutoKillHelper;
 public class App extends Application {
 
     public static final String THEME_MODE = "themeMode";
+    public static final String APP_LANGUAGE = "appLanguage";
     public static final String KILLER_MODE = "killerMode";
     public static final String KILLER_LEVEL = "killLevel";
     public static final String LIST_MODE = "listMode";
@@ -62,6 +64,20 @@ public class App extends Application {
         isFirstRun = settings.getBoolean("isFirstRun", true);
         if (isFirstRun)
             settings.edit().putBoolean("isFirstRun", false).apply();
+        applyAppLanguage();
+    }
+
+    public static void applyAppLanguage() {
+        String language = settings != null ? settings.getString(APP_LANGUAGE, "system") : "system";
+        LocaleListCompat locales;
+        if ("ug".equals(language))
+            locales = LocaleListCompat.forLanguageTags("ug");
+        else if ("zh".equals(language))
+            locales = LocaleListCompat.forLanguageTags("zh-CN");
+        else
+            locales = LocaleListCompat.getEmptyLocaleList();
+        if (!locales.equals(AppCompatDelegate.getApplicationLocales()))
+            AppCompatDelegate.setApplicationLocales(locales);
     }
 
     public static void setAppThemeMode() {

@@ -12,6 +12,7 @@ import android.widget.RemoteViews;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import dedeadend.killmyapps.App;
+import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.util.AppListHelper;
 import dedeadend.killmyapps.util.LogHelper;
 import dedeadend.killmyapps.util.QuickActionsHelper;
@@ -107,8 +108,8 @@ public abstract class BaseWidgetProvider extends AppWidgetProvider {
             final PendingResult pendingResult = goAsync();
             try {
                 updateWidget(context, manager, widgetId, action == QuickActionsHelper.ACTION_SLEEP ?
-                        QuickActionsHelper.STATUS_SLEEPING
-                        : QuickActionsHelper.STATUS_KILLING, WidgetState.PROCESSING);
+                        QuickActionsHelper.statusSleeping()
+                        : QuickActionsHelper.statusKilling(), WidgetState.PROCESSING);
                 QuickActionsHelper.runAsync(action, result -> {
                     updateWidget(context, manager, widgetId, result.status, result.success ?
                             WidgetState.SUCCESS : WidgetState.FAILED);
@@ -121,7 +122,7 @@ public abstract class BaseWidgetProvider extends AppWidgetProvider {
                 });
             } catch (RuntimeException exception) {
                 LogHelper.create(LogHelper.TAG_WIDGET_PROVIDER, exception.getMessage());
-                updateWidget(context, manager, widgetId, QuickActionsHelper.STATUS_FAILED, WidgetState.FAILED);
+                updateWidget(context, manager, widgetId, QuickActionsHelper.statusFailed(), WidgetState.FAILED);
                 App.handler.postDelayed(() -> {
                     updateWidget(context, manager, widgetId, getIdleStatus(), WidgetState.IDLE);
                     isWidgetInIdleState.set(true);
@@ -252,17 +253,17 @@ public abstract class BaseWidgetProvider extends AppWidgetProvider {
 
     private String getEngineLabel() {
         if (App.settings == null)
-            return "未设置引擎";
+            return App.context.getString(R.string.engine_none);
 
         switch (App.settings.getInt(App.KILLER_MODE, 1)) {
             case 1:
-                return "ROOT 引擎";
+                return App.context.getString(R.string.engine_root);
             case 2:
-                return "SHIZUKU 引擎";
+                return App.context.getString(R.string.engine_shizuku);
             case 3:
-                return "SHIZUKU+ 引擎";
+                return App.context.getString(R.string.engine_shizuku_plus);
             default:
-                return "未设置引擎";
+                return App.context.getString(R.string.engine_none);
         }
     }
 }

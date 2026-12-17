@@ -27,6 +27,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import dedeadend.killmyapps.databinding.ActivityMainBinding;
 import dedeadend.killmyapps.util.CapsuleToast;
+import dedeadend.killmyapps.util.UyghurFont;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -36,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        UyghurFont.install(this);
 
         Window window = getWindow();
         WindowCompat.setDecorFitsSystemWindows(window, false);
@@ -43,6 +45,7 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        binding.getRoot().post(() -> UyghurFont.applyRecursive(getWindow().getDecorView()));
         App.setAppThemeMode();
         App.initAutoKillServices();
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
@@ -96,9 +99,9 @@ public class MainActivity extends AppCompatActivity {
                     String url = "https://nowpayments.io/donation/dedeadend/";
                     Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(urlIntent);
-                    CapsuleToast.showInfo(navHostFragment.getActivity(), "感谢支持！");
+                    CapsuleToast.showInfo(navHostFragment.getActivity(), getString(R.string.main_thanks));
                 } catch (ActivityNotFoundException e) {
-                    CapsuleToast.showInfo(navHostFragment.getActivity(), "未找到可用于打开链接的浏览器");
+                    CapsuleToast.showInfo(navHostFragment.getActivity(), getString(R.string.browser_not_found));
                 }
             }
         });

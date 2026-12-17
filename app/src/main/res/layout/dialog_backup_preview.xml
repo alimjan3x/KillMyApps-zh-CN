@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginVertical="8dp"
         android:gravity="center"
-        android:text="正在读取备份…"
+        android:text="@string/backup_loading_preview"
         android:textSize="15sp"
         android:textStyle="bold" />
 
@@ -63,7 +63,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="备份文件"
+                    android:text="@string/backup_file"
                     android:textSize="13sp" />
 
                 <TextView
@@ -97,7 +97,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="创建时间"
+                            android:text="@string/backup_created"
                             android:textSize="13sp" />
 
                         <TextView
@@ -125,7 +125,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="应用版本"
+                            android:text="@string/backup_app_version"
                             android:textSize="13sp" />
 
                         <TextView
@@ -156,7 +156,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="设置"
+                        android:text="@string/title_settings"
                         android:textSize="13sp" />
 
                     <TextView
@@ -179,7 +179,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="已选应用"
+                        android:text="@string/backup_selected_apps"
                         android:textSize="13sp" />
 
                     <TextView
@@ -202,7 +202,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="选择模式"
+                        android:text="@string/selection_mode"
                         android:textSize="13sp" />
 
                     <TextView
@@ -220,7 +220,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="恢复操作将替换你当前的选择和设置。"
+            android:text="@string/backup_restore_warning"
             android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>

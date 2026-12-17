@@ -59,7 +59,7 @@
         <receiver
             android:name=".widget.KillAppsWidgetProvider"
             android:exported="false"
-            android:label="清理应用">
+            android:label="@string/shortcut_kill_long">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.KILL_APPS" />
@@ -73,7 +73,7 @@
         <receiver
             android:name=".widget.KillWidget1x1Provider"
             android:exported="false"
-            android:label="清理">
+            android:label="@string/shortcut_kill_short">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
@@ -85,7 +85,7 @@
         <receiver
             android:name=".widget.SleepWidget1x1Provider"
             android:exported="false"
-            android:label="息屏">
+            android:label="@string/shortcut_sleep_short">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
@@ -97,7 +97,7 @@
         <receiver
             android:name=".widget.ComboWidget1x1Provider"
             android:exported="false"
-            android:label="清理并息屏">
+            android:label="@string/shortcut_combo_short">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
@@ -111,7 +111,7 @@
         <receiver
             android:name=".widget.KillWidget1x1TransparentProvider"
             android:exported="false"
-            android:label="清理（透明）">
+            android:label="@string/widget_kill_transparent">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
@@ -123,7 +123,7 @@
         <receiver
             android:name=".widget.SleepWidget1x1TransparentProvider"
             android:exported="false"
-            android:label="息屏（透明）">
+            android:label="@string/widget_sleep_transparent">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
@@ -135,7 +135,7 @@
         <receiver
             android:name=".widget.ComboWidget1x1TransparentProvider"
             android:exported="false"
-            android:label="清理并息屏（透明）">
+            android:label="@string/widget_combo_transparent">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
@@ -149,7 +149,7 @@
         <receiver
             android:name=".widget.MultiWidget1Provider"
             android:exported="false"
-            android:label="多功能 1">
+            android:label="@string/widget_multi_1">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDE_WIDGET_ACTION" />
@@ -162,7 +162,7 @@
         <receiver
             android:name=".widget.MultiWidget2Provider"
             android:exported="false"
-            android:label="多功能 2">
+            android:label="@string/widget_multi_2">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="dedeadend.killmyapps.action.WIDE_WIDGET_ACTION" />
@@ -178,7 +178,7 @@
             android:name=".service.KillTileService"
             android:exported="true"
             android:icon="@drawable/ic_snow"
-            android:label="清理应用"
+            android:label="@string/shortcut_kill_long"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
@@ -188,7 +188,7 @@
             android:name=".service.SleepTileService"
             android:exported="true"
             android:icon="@drawable/ic_sleep"
-            android:label="息屏"
+            android:label="@string/shortcut_sleep_short"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
@@ -198,7 +198,7 @@
             android:name=".service.ComboTileService"
             android:exported="true"
             android:icon="@drawable/ic_combo"
-            android:label="清理并息屏"
+            android:label="@string/shortcut_combo_short"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
@@ -213,7 +213,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="监听屏幕状态，在锁屏时结束后台应用。" />
+                android:value="@string/auto_service_desc" />
         </service>
         <receiver
             android:name=".receiver.AutoKillReceiver"

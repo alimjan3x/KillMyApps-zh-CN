@@ -23,7 +23,7 @@
                 android:id="@+id/widget_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="目标应用"
+                android:text="@string/widget_target_apps"
                 android:textColor="#FFB9A9C2"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -75,7 +75,7 @@
                 android:id="@+id/widget_engine"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ROOT 引擎"
+                android:text="@string/engine_root"
                 android:textColor="#FFD6A9C7"
                 android:textSize="8sp"
                 android:textStyle="bold" />
@@ -108,7 +108,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="清理"
+                    android:text="@string/shortcut_kill_short"
                     android:textColor="#FFFFFFFF"
                     android:textSize="8sp"
                     android:textStyle="bold" />
@@ -136,7 +136,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="清理 + 息屏"
+                    android:text="@string/widget_combo"
                     android:textColor="#FFFFFFFF"
                     android:textSize="8sp"
                     android:textStyle="bold" />
@@ -162,7 +162,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="息屏"
+                    android:text="@string/shortcut_sleep_short"
                     android:textColor="#FFFFFFFF"
                     android:textSize="8sp"
                     android:textStyle="bold" />

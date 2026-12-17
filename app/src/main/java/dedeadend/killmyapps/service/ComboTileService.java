@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.service;
 
+import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.util.QuickActionsHelper;
 
 public class ComboTileService extends BaseTileService {
@@ -10,11 +11,11 @@ public class ComboTileService extends BaseTileService {
 
     @Override
     protected String getIdleLabel() {
-        return "清理并息屏";
+        return getString(R.string.shortcut_combo_short);
     }
 
     @Override
     protected String getWorkingLabel() {
-        return QuickActionsHelper.STATUS_KILLING;
+        return QuickActionsHelper.statusKilling();
     }
 }

@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.ui.excluded;
 
+import dedeadend.killmyapps.R;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -131,13 +132,13 @@ public class ExcludedFragment extends Fragment implements ExcludedRecyclerViewAd
     @Override
     public void onAddIconClick(AppInfo appInfo) {
         excludedViewModel.addExcluded(appInfo);
-        CapsuleToast.showInfo(getActivity(), "已将「" + appInfo.getName() + "」加入选择列表");
+        CapsuleToast.showInfo(getActivity(), getString(R.string.excluded_added, appInfo.getName()));
     }
 
     @Override
     public void onRemoveIconClick(AppInfo appInfo) {
         excludedViewModel.removeExcluded(appInfo);
-        CapsuleToast.showInfo(getActivity(), "已将「" + appInfo.getName() + "」移出选择列表");
+        CapsuleToast.showInfo(getActivity(), getString(R.string.excluded_removed, appInfo.getName()));
     }
 
     @Override
@@ -145,6 +146,6 @@ public class ExcludedFragment extends Fragment implements ExcludedRecyclerViewAd
         ClipboardManager clipboardManager = (ClipboardManager) App.context.getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clipData = ClipData.newPlainText("pkgName", pkgName);
         clipboardManager.setPrimaryClip(clipData);
-        CapsuleToast.showInfo(getActivity(), "包名已复制到剪贴板");
+        CapsuleToast.showInfo(getActivity(), getString(R.string.pkg_copied));
     }
 }

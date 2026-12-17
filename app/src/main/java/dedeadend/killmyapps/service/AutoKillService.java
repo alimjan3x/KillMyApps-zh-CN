@@ -188,10 +188,10 @@ public class AutoKillService extends Service {
     private void createNotificationChannel() {
         NotificationChannel notificationChannel = new NotificationChannel(
                 CHANNEL_ID,
-                "自动清理服务",
+                getString(R.string.auto_kill_service_title),
                 NotificationManager.IMPORTANCE_MIN
         );
-        notificationChannel.setDescription("保持自动清理服务运行，以监听锁屏事件。");
+        notificationChannel.setDescription(getString(R.string.auto_kill_channel_desc));
         NotificationManager notificationManager = getSystemService(NotificationManager.class);
         if (notificationManager != null)
             notificationManager.createNotificationChannel(notificationChannel);
@@ -209,8 +209,8 @@ public class AutoKillService extends Service {
         );
 
         return new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("自动清理服务")
-                .setContentText("KillMyApps 将根据你的设置自动清理应用")
+                .setContentTitle(getString(R.string.auto_kill_service_title))
+                .setContentText(getString(R.string.auto_kill_notif_text))
                 .setSmallIcon(R.drawable.ic_snow)
                 .setPriority(NotificationCompat.PRIORITY_MIN)
                 .setContentIntent(pendingIntent)

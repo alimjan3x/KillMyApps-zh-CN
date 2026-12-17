@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.service;
 
+import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.util.QuickActionsHelper;
 
 public class KillTileService extends BaseTileService {
@@ -11,11 +12,11 @@ public class KillTileService extends BaseTileService {
 
     @Override
     protected String getIdleLabel() {
-        return "清理应用";
+        return getString(R.string.shortcut_kill_long);
     }
 
     @Override
     protected String getWorkingLabel() {
-        return QuickActionsHelper.STATUS_KILLING;
+        return QuickActionsHelper.statusKilling();
     }
 }

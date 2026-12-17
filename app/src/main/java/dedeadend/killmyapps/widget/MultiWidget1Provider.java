@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.widget;
 
+import dedeadend.killmyapps.App;
 import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.util.QuickActionsHelper;
 
@@ -12,7 +13,7 @@ public class MultiWidget1Provider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "目标应用";
+        return App.context.getString(R.string.widget_target_apps);
     }
 
     @Override

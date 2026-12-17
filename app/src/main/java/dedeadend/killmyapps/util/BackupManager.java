@@ -1,5 +1,6 @@
 package dedeadend.killmyapps.util;
 
+import dedeadend.killmyapps.R;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
@@ -47,21 +48,21 @@ public class BackupManager {
             throws IOException, BackupException {
         requireBackgroundThread();
         if (context == null || destination == null)
-            throw new IllegalArgumentException("缺少 Context 或目标 Uri。");
+            throw new IllegalArgumentException(App.context.getString(R.string.backup_err_no_context_dest));
 
         final String json;
         try {
             json = createBackupJson(context).toString(2);
         } catch (JSONException e) {
-            throw new BackupException("无法生成备份 JSON。", e);
+            throw new BackupException(App.context.getString(R.string.backup_err_json), e);
         }
 
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BACKUP_BYTES)
-            throw new BackupException("备份文件过大。");
+            throw new BackupException(App.context.getString(R.string.backup_err_too_large));
 
         OutputStream outputStream = context.getContentResolver().openOutputStream(destination, "w");
         if (outputStream == null)
-            throw new IOException("系统无法打开所选的目标文件。");
+            throw new IOException(App.context.getString(R.string.backup_err_open_dest));
 
         try (BufferedWriter writer = new BufferedWriter(
                 new OutputStreamWriter(outputStream, StandardCharsets.UTF_8))) {
@@ -73,12 +74,12 @@ public class BackupManager {
             throws IOException, BackupException {
         requireBackgroundThread();
         if (context == null || source == null)
-            throw new IllegalArgumentException("缺少 Context 或来源 Uri。");
+            throw new IllegalArgumentException(App.context.getString(R.string.backup_err_no_context_src));
 
         final String jsonText;
         try (InputStream stream = context.getContentResolver().openInputStream(source)) {
             if (stream == null)
-                throw new IOException("系统无法打开所选的备份文件。");
+                throw new IOException(App.context.getString(R.string.backup_err_open_src));
             try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[8192];
                 int read;
@@ -87,7 +88,7 @@ public class BackupManager {
                 while ((read = stream.read(buffer)) != -1) {
                     total += read;
                     if (total > MAX_BACKUP_BYTES)
-                        throw new BackupException("所选备份文件过大。");
+                        throw new BackupException(App.context.getString(R.string.backup_err_src_too_large));
                     output.write(buffer, 0, read);
                 }
                 jsonText = output.toString(StandardCharsets.UTF_8.name());
@@ -98,7 +99,7 @@ public class BackupManager {
         try {
             root = new JSONObject(jsonText);
         } catch (JSONException e) {
-            throw new BackupException("所选文件不是有效的 JSON。", e);
+            throw new BackupException(App.context.getString(R.string.backup_err_invalid_json), e);
         }
 
         return parseAndValidate(context, source, root);
@@ -107,9 +108,9 @@ public class BackupManager {
     public static void restoreBackup(Context context, BackupData backup) throws BackupException {
         requireBackgroundThread();
         if (backup == null)
-            throw new IllegalArgumentException("缺少备份数据。");
+            throw new IllegalArgumentException(App.context.getString(R.string.backup_err_no_data));
         if (App.database == null || App.settings == null)
-            throw new BackupException("应用数据库或设置尚未初始化。");
+            throw new BackupException(App.context.getString(R.string.backup_err_not_init));
 
         excludedPkgDao dao = App.database.excludedPkgDao();
         List<PKGName> previousPackages = dao.getAll();
@@ -124,7 +125,7 @@ public class BackupManager {
         try {
             replacePackages(previousPackages, newPackages);
         } catch (RuntimeException e) {
-            throw new BackupException("无法恢复应用选择，已保留原有数据。", e);
+            throw new BackupException(App.context.getString(R.string.backup_err_restore_selection), e);
         }
 
         List<String> updatedKeys = new ArrayList<>(backup.settings.keySet());
@@ -169,8 +170,8 @@ public class BackupManager {
         boolean packagesRestored = restorePackages(appliedPackages, previousPackages);
 
         String message = settingsRestored && packagesRestored
-                ? "无法保存备份设置，已还原之前的数据。"
-                : "无法保存备份设置，且回滚未完成。请检查你的设置和应用选择。";
+                ? App.context.getString(R.string.backup_err_save_rollback_ok)
+                : App.context.getString(R.string.backup_err_save_rollback_fail);
 
         return cause == null
                 ? new BackupException(message)
@@ -212,7 +213,7 @@ public class BackupManager {
     public static String formatBackupDate(String createdAt) {
         Date date = parseUtcTimestamp(createdAt);
         if (date == null)
-            return createdAt == null || createdAt.trim().isEmpty() ? "未知" : createdAt;
+            return createdAt == null || createdAt.trim().isEmpty() ? App.context.getString(R.string.backup_unknown) : createdAt;
         return new SimpleDateFormat("yyyy-MM-dd  HH:mm", Locale.getDefault()).format(date);
     }
 
@@ -244,7 +245,7 @@ public class BackupManager {
         List<PKGName> selectedPackages = App.database.excludedPkgDao().getAll();
         for (PKGName item : selectedPackages) {
             if (packages.length() >= MAX_PACKAGE_COUNT)
-                throw new BackupException("所选应用过多，无法备份。");
+                throw new BackupException(App.context.getString(R.string.backup_err_too_many_selected));
             packages.put(item.name);
         }
 
@@ -286,32 +287,32 @@ public class BackupManager {
             throws BackupException {
         try {
             if (!FORMAT_NAME.equals(root.optString("format")))
-                throw new BackupException("此文件不是 KillMyApps 的备份。");
+                throw new BackupException(App.context.getString(R.string.backup_err_not_kma));
 
             int version = readInteger(root, "version", 1, Integer.MAX_VALUE);
             if (version != FORMAT_VERSION)
-                throw new BackupException("不支持此备份格式版本。");
+                throw new BackupException(App.context.getString(R.string.backup_err_format_version));
 
             String createdAt = readRequiredString(root, "createdAt");
             if (parseUtcTimestamp(createdAt) == null)
-                throw new BackupException("备份中的创建时间无效。");
-            String appVersion = root.optString("appVersion", "未知");
+                throw new BackupException(App.context.getString(R.string.backup_err_created_invalid));
+            String appVersion = root.optString("appVersion", App.context.getString(R.string.backup_unknown));
 
             JSONObject selection = root.getJSONObject("selection");
             int selectionMode = readInteger(selection, "mode", 0, 1);
             JSONArray packageArray = selection.getJSONArray("packages");
             if (packageArray.length() > MAX_PACKAGE_COUNT)
-                throw new BackupException("备份中包含的已选应用过多。");
+                throw new BackupException(App.context.getString(R.string.backup_err_too_many_in_backup));
 
             LinkedHashSet<String> uniquePackages = new LinkedHashSet<>();
             for (int i = 0; i < packageArray.length(); i++) {
                 Object value = packageArray.get(i);
                 if (!(value instanceof String))
-                    throw new BackupException("The backup contains an invalid package entry.");
+                    throw new BackupException(App.context.getString(R.string.backup_err_invalid_pkg_entry));
 
                 String packageName = ((String) value).trim();
                 if (!isValidPackageName(packageName))
-                    throw new BackupException("The backup contains an invalid package name.");
+                    throw new BackupException(App.context.getString(R.string.backup_err_invalid_pkg_name));
                 uniquePackages.add(packageName);
             }
 
@@ -344,7 +345,7 @@ public class BackupManager {
 
             int minute = (Integer) settings.get(App.SCHEDULED_AUTO_KILL_MINUTE);
             if (minute != 0 && minute != 30)
-                throw new BackupException("备份中的定时清理时间无效。");
+                throw new BackupException(App.context.getString(R.string.backup_err_time_invalid));
 
             return new BackupData(
                     getDisplayName(context, source),
@@ -355,7 +356,7 @@ public class BackupManager {
                     settings
             );
         } catch (JSONException e) {
-            throw new BackupException("备份不完整或结构无效。", e);
+            throw new BackupException(App.context.getString(R.string.backup_err_incomplete), e);
         }
     }
 
@@ -370,7 +371,7 @@ public class BackupManager {
             throws JSONException, BackupException {
         Object value = source.get(jsonKey);
         if (!(value instanceof Boolean))
-            throw new BackupException("备份中字段值无效：" + jsonKey + "。");
+            throw new BackupException(App.context.getString(R.string.backup_err_field_invalid, jsonKey));
         result.put(preferenceKey, value);
     }
 
@@ -378,13 +379,13 @@ public class BackupManager {
             throws JSONException, BackupException {
         Object value = object.get(key);
         if (!(value instanceof Number))
-            throw new BackupException("备份中字段值无效：" + key + "。");
+            throw new BackupException(App.context.getString(R.string.backup_err_field_invalid, key));
 
         Number number = (Number) value;
         double asDouble = number.doubleValue();
         long asLong = number.longValue();
         if (asDouble != (double) asLong || asLong < min || asLong > max)
-            throw new BackupException("备份中字段值超出范围：" + key + "。");
+            throw new BackupException(App.context.getString(R.string.backup_err_field_range, key));
         return (int) asLong;
     }
 
@@ -392,7 +393,7 @@ public class BackupManager {
             throws JSONException, BackupException {
         Object value = object.get(key);
         if (!(value instanceof String) || ((String) value).trim().isEmpty())
-            throw new BackupException("备份缺少字段：" + key + "。");
+            throw new BackupException(App.context.getString(R.string.backup_err_field_missing, key));
         return (String) value;
     }
 
@@ -413,7 +414,7 @@ public class BackupManager {
         else if (value instanceof String)
             editor.putString(key, (String) value);
         else
-            throw new IllegalArgumentException("不支持的设置项取值：" + key);
+            throw new IllegalArgumentException(App.context.getString(R.string.backup_err_unsupported_setting, key));
     }
 
     private static String createUtcTimestamp() {
@@ -425,9 +426,9 @@ public class BackupManager {
     private static String getAppVersionName(Context context) {
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-            return info.versionName == null ? "未知" : info.versionName;
+            return info.versionName == null ? App.context.getString(R.string.backup_unknown) : info.versionName;
         } catch (Exception ignored) {
-            return "Unknown";
+            return App.context.getString(R.string.backup_unknown);
         }
     }
 
@@ -444,7 +445,7 @@ public class BackupManager {
             }
         } catch (Exception ignored) {
         }
-        return "所选备份文件";
+        return App.context.getString(R.string.backup_default_file);
     }
 
     private static void requireBackgroundThread() {

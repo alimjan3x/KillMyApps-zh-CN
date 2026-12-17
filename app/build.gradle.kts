@@ -10,8 +10,8 @@ android {
         applicationId = "dedeadend.killmyapps"
         minSdk = 28
         targetSdk = 37
-        versionCode = 170
-        versionName = "1.7"
+        versionCode = 171
+        versionName = "1.7.1"
         resValue("string", "app_version", "version $versionName")
     }
 
