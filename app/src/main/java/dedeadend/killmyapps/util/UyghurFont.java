@@ -1,19 +1,18 @@
 package dedeadend.killmyapps.util;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.os.Build;
-import android.util.AttributeSet;
-import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.TextView;
 
 import androidx.core.content.res.ResourcesCompat;
 
-import java.lang.reflect.Constructor;
 import java.util.Locale;
 
 import dedeadend.killmyapps.R;
@@ -22,11 +21,14 @@ import dedeadend.killmyapps.R;
 public final class UyghurFont {
 
     private static Typeface cached;
+    private static boolean loadFailed;
 
     private UyghurFont() {
     }
 
     public static boolean isUyghur(Context context) {
+        if (context == null)
+            return false;
         Configuration config = context.getResources().getConfiguration();
         Locale locale;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
@@ -37,62 +39,39 @@ public final class UyghurFont {
     }
 
     public static Typeface get(Context context) {
-        if (cached == null) {
+        if (cached == null && !loadFailed) {
             try {
                 cached = ResourcesCompat.getFont(context, R.font.ukij_zilwa);
-            } catch (Resources.NotFoundException ignored) {
+            } catch (Throwable ignored) {
                 cached = null;
             }
+            if (cached == null)
+                loadFailed = true;
         }
         return cached;
     }
 
-    /** Call from Activity.onCreate() after super.onCreate() and before setContentView(). */
-    public static void install(Activity activity) {
-        if (!isUyghur(activity))
+    /** Applies the Uyghur typeface to every TextView inside an activity window. */
+    public static void applyToActivity(Activity activity) {
+        if (activity == null)
             return;
-        final Typeface typeface = get(activity);
-        if (typeface == null)
+        Window window = activity.getWindow();
+        if (window == null)
             return;
-        LayoutInflater inflater = activity.getLayoutInflater();
-        final LayoutInflater.Factory2 delegate = inflater.getFactory2();
-        inflater.setFactory2(new LayoutInflater.Factory2() {
-            @Override
-            public View onCreateView(View parent, String name, Context context, AttributeSet attrs) {
-                View view = delegate != null ? delegate.onCreateView(parent, name, context, attrs) : null;
-                if (view == null && name != null
-                        && (name.startsWith("com.google.android.material.") || name.startsWith("androidx.")))
-                    view = instantiate(name, context, attrs);
-                applyTo(view, typeface);
-                return view;
-            }
-
-            @Override
-            public View onCreateView(String name, Context context, AttributeSet attrs) {
-                return onCreateView(null, name, context, attrs);
-            }
-        });
+        applyRecursive(window.getDecorView());
     }
 
-    private static View instantiate(String name, Context context, AttributeSet attrs) {
-        try {
-            Class<?> clazz = Class.forName(name);
-            Constructor<?> constructor = clazz.getConstructor(Context.class, AttributeSet.class);
-            return (View) constructor.newInstance(context, attrs);
-        } catch (Throwable ignored) {
-            return null;
-        }
-    }
-
-    private static void applyTo(View view, Typeface typeface) {
-        if (!(view instanceof TextView))
+    /** Applies the Uyghur typeface to every TextView inside a dialog window. */
+    public static void applyToDialog(Dialog dialog) {
+        if (dialog == null)
             return;
-        TextView textView = (TextView) view;
-        Typeface old = textView.getTypeface();
-        textView.setTypeface(typeface, old != null ? old.getStyle() : Typeface.NORMAL);
+        Window window = dialog.getWindow();
+        if (window == null)
+            return;
+        applyRecursive(window.getDecorView());
     }
 
-    /** Applies the font to views that were created outside the activity layout inflater (e.g. toolbar titles). */
+    /** Applies the font to the given view and all of its TextView descendants. */
     public static void applyRecursive(View root) {
         if (root == null)
             return;
@@ -106,11 +85,26 @@ public final class UyghurFont {
     }
 
     private static void applyTree(View view, Typeface typeface) {
+        if (view == null)
+            return;
         applyTo(view, typeface);
-        if (view instanceof android.view.ViewGroup) {
-            android.view.ViewGroup group = (android.view.ViewGroup) view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++)
                 applyTree(group.getChildAt(i), typeface);
+        }
+    }
+
+    private static void applyTo(View view, Typeface typeface) {
+        if (!(view instanceof TextView))
+            return;
+        TextView textView = (TextView) view;
+        Typeface old = textView.getTypeface();
+        if (old == typeface)
+            return;
+        try {
+            textView.setTypeface(typeface, old != null ? old.getStyle() : Typeface.NORMAL);
+        } catch (Throwable ignored) {
         }
     }
 }

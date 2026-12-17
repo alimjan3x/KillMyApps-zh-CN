@@ -16,6 +16,7 @@ import android.widget.Button;
 import androidx.annotation.NonNull;
 
 import dedeadend.killmyapps.R;
+import dedeadend.killmyapps.util.UyghurFont;
 
 public class InfoDialog extends Dialog {
 
@@ -30,6 +31,7 @@ public class InfoDialog extends Dialog {
         super.onCreate(savedInstanceState);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.dialog_info);
+        UyghurFont.applyToDialog(this);
         getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
         getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
         setCancelable(true);
@@ -53,6 +55,7 @@ public class InfoDialog extends Dialog {
     @Override
     protected void onStart() {
         super.onStart();
+        UyghurFont.applyToDialog(this);
         objectAnimator.start();
     }
 

@@ -18,6 +18,7 @@ import androidx.fragment.app.DialogFragment;
 import dedeadend.killmyapps.App;
 import dedeadend.killmyapps.databinding.DialogBackupPreviewBinding;
 import dedeadend.killmyapps.util.BackupManager;
+import dedeadend.killmyapps.util.UyghurFont;
 
 public class BackupPreviewDialogFragment extends DialogFragment {
 
@@ -55,6 +56,7 @@ public class BackupPreviewDialogFragment extends DialogFragment {
         super.onStart();
         AlertDialog dialog = (AlertDialog) getDialog();
         if (dialog != null) {
+            UyghurFont.applyToDialog(dialog);
             Button restoreButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
             restoreButton.setEnabled(backupData != null && !restoring);
             restoreButton.setOnClickListener(v -> restoreSelectedBackup());

@@ -15,8 +15,12 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -37,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UyghurFont.install(this);
 
         Window window = getWindow();
         WindowCompat.setDecorFitsSystemWindows(window, false);
@@ -45,7 +48,16 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        UyghurFont.applyRecursive(getWindow().getDecorView());
         binding.getRoot().post(() -> UyghurFont.applyRecursive(getWindow().getDecorView()));
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(
+                new FragmentManager.FragmentLifecycleCallbacks() {
+                    @Override
+                    public void onFragmentViewCreated(@NonNull FragmentManager fm, @NonNull Fragment f,
+                                                      @NonNull View v, @Nullable Bundle savedInstanceState) {
+                        UyghurFont.applyRecursive(v);
+                    }
+                }, false);
         App.setAppThemeMode();
         App.initAutoKillServices();
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
@@ -111,6 +123,12 @@ public class MainActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         logoAnimator.start();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        UyghurFont.applyToActivity(this);
     }
 
     @Override

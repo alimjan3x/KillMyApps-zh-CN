@@ -39,6 +39,7 @@ public class CapsuleToast {
         progressBar = capsuleView.findViewById(R.id.capsule_progress);
         iconView = capsuleView.findViewById(R.id.capsule_icon);
         textView = capsuleView.findViewById(R.id.capsule_text);
+        UyghurFont.applyRecursive(capsuleView);
         rootView.addView(capsuleView);
     }
 

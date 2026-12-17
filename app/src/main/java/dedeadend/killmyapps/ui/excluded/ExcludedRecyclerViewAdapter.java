@@ -27,6 +27,7 @@ import java.util.Set;
 import dedeadend.killmyapps.App;
 import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.model.AppInfo;
+import dedeadend.killmyapps.util.UyghurFont;
 
 public class ExcludedRecyclerViewAdapter extends RecyclerView.Adapter<ExcludedRecyclerViewAdapter.ViewHolder> implements View.OnClickListener, View.OnLongClickListener {
 
@@ -68,6 +69,7 @@ public class ExcludedRecyclerViewAdapter extends RecyclerView.Adapter<ExcludedRe
     public ExcludedRecyclerViewAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(dedeadend.killmyapps.R.layout.recycler_app, parent, false);
+        UyghurFont.applyRecursive(view);
         return new ExcludedRecyclerViewAdapter.ViewHolder(view);
     }
 
