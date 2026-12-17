@@ -122,19 +122,19 @@ public class HomeFragment extends Fragment {
                 v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(200L).withEndAction(() ->
                         v.animate().scaleX(1f).scaleY(1f).setDuration(200L).start()
                 ).start();
-                CapsuleToast capsuleToast = CapsuleToast.showLoading(getActivity(), "Killing...");
+                CapsuleToast capsuleToast = CapsuleToast.showLoading(getActivity(), "正在清理…");
                 homeViewModel.onKillAllAppsClicked(new HomeViewModel.OnResultListener() {
                     @Override
                     public void onKillSuccessfully(int count) {
                         if (count == 1)
-                            capsuleToast.updateSuccess("1 app is dead");
+                            capsuleToast.updateSuccess("已清理 1 个应用");
                         else
-                            capsuleToast.updateSuccess(count + " apps are dead");
+                            capsuleToast.updateSuccess("已清理 " + count + " 个应用");
                     }
 
                     @Override
                     public void onKillFailed() {
-                        capsuleToast.updateError("Failed");
+                        capsuleToast.updateError("清理失败");
                         InfoDialog infoDialog = new InfoDialog(getContext());
                         infoDialog.show();
                     }
@@ -164,18 +164,18 @@ public class HomeFragment extends Fragment {
         adapter = new HomeRecyclerViewAdapter(homeViewModel.getAppsList().getValue(), new HomeRecyclerViewAdapter.onItemClickListener() {
             @Override
             public void onKillButtonClicked(String pkgName, String name) {
-                CapsuleToast capsuleToast = CapsuleToast.showLoading(getActivity(), "Killing...");
+                CapsuleToast capsuleToast = CapsuleToast.showLoading(getActivity(), "正在清理…");
                 homeViewModel.onKillSingleAppClicked(pkgName, new HomeViewModel.OnResultListener() {
                     @Override
                     public void onKillSuccessfully(int count) {
                         adapter.itemKilled(pkgName);
-                        capsuleToast.updateSuccess("\"" + name + "\" is dead");
+                        capsuleToast.updateSuccess("已清理「" + name + "」");
                         homeViewModel.checkForRefresh();
                     }
 
                     @Override
                     public void onKillFailed() {
-                        capsuleToast.updateError("Failed");
+                        capsuleToast.updateError("清理失败");
                         InfoDialog infoDialog = new InfoDialog(getContext());
                         infoDialog.show();
                     }
@@ -187,7 +187,7 @@ public class HomeFragment extends Fragment {
                 ClipboardManager clipboardManager = (ClipboardManager) App.context.getSystemService(Context.CLIPBOARD_SERVICE);
                 ClipData clipData = ClipData.newPlainText("pkgName", pkgName);
                 clipboardManager.setPrimaryClip(clipData);
-                CapsuleToast.showInfo(getActivity(), "package name copied to clipboard");
+                CapsuleToast.showInfo(getActivity(), "包名已复制到剪贴板");
             }
         });
         binding.homeRecyclerView.swapAdapter(adapter, true);

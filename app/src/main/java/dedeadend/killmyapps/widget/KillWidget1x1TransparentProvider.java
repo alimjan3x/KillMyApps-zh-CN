@@ -12,7 +12,7 @@ public class KillWidget1x1TransparentProvider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "KILL";
+        return "清理";
     }
 
     @Override

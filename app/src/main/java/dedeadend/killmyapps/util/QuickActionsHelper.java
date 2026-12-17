@@ -12,11 +12,11 @@ public class QuickActionsHelper {
     public static final int ACTION_SLEEP = 2;
     public static final int ACTION_COMBO = 3;
 
-    public static final String STATUS_ALL_DEAD = "All Dead";
-    public static final String STATUS_FAILED = "Failed";
-    public static final String STATUS_SLEPT = "Slept";
-    public static final String STATUS_KILLING = "Killing...";
-    public static final String STATUS_SLEEPING = "Sleeping...";
+    public static final String STATUS_ALL_DEAD = "全部已清理";
+    public static final String STATUS_FAILED = "失败";
+    public static final String STATUS_SLEPT = "已息屏";
+    public static final String STATUS_KILLING = "正在清理…";
+    public static final String STATUS_SLEEPING = "正在息屏…";
 
     public interface Callback {
         void onComplete(Result result);
@@ -66,6 +66,6 @@ public class QuickActionsHelper {
     private static String getDeadMessage(int count) {
         if (count == 0)
             return STATUS_ALL_DEAD;
-        return count + " Dead";
+        return count + " 个已清理";
     }
 }

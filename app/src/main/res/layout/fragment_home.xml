@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#C2185B"
-        android:text="KILL ALL"
+        android:text="全部清理"
         android:textColor="@color/white"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent" />
@@ -54,7 +54,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="All DEAD"
+            android:text="全部已清理"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>

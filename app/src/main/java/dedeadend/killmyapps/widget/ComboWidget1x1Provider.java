@@ -12,7 +12,7 @@ public class ComboWidget1x1Provider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "Kill + Sleep";
+        return "清理并息屏";
     }
 
     @Override

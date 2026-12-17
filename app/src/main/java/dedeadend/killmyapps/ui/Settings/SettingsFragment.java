@@ -160,11 +160,11 @@ public class SettingsFragment extends Fragment {
                 if (binding.screenOffAutoKillDelaySeekbar.getProgress() != integer)
                     binding.screenOffAutoKillDelaySeekbar.setProgress(integer);
                 if (integer == 0)
-                    binding.screenOffAutoKillDelayText.setText("Delay: Off");
+                    binding.screenOffAutoKillDelayText.setText("延迟：关闭");
                 else if (integer == 1)
-                    binding.screenOffAutoKillDelayText.setText("Delay: 1 Minute");
+                    binding.screenOffAutoKillDelayText.setText("延迟：1 分钟");
                 else
-                    binding.screenOffAutoKillDelayText.setText("Delay: " + integer + " Minutes");
+                    binding.screenOffAutoKillDelayText.setText("延迟：" + integer + " 分钟");
 
                 if (settingsViewModel.getScreenOffAutoKill().getValue())
                     AutoKillHelper.enableScreenOffKill();
@@ -187,7 +187,7 @@ public class SettingsFragment extends Fragment {
             public void onChanged(Integer integer) {
                 if (binding.scheduledAutoKillTimeSeekbar.getProgress() != integer)
                     binding.scheduledAutoKillTimeSeekbar.setProgress(integer);
-                StringBuilder time = new StringBuilder("Around: ");
+                StringBuilder time = new StringBuilder("约 ");
                 time.append(((integer / 2) < 10) ? ("0" + (integer / 2) + ":") : ((integer / 2) + ":"));
                 time.append(((integer % 2) == 0) ? "00" : "30");
                 binding.scheduledAutoKillTimeText.setText(time);
@@ -406,7 +406,7 @@ public class SettingsFragment extends Fragment {
                     Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(urlIntent);
                 } catch (ActivityNotFoundException e) {
-                    CapsuleToast.showInfo(getActivity(), "No browser app found to open link");
+                    CapsuleToast.showInfo(getActivity(), "未找到可用于打开链接的浏览器");
                 }
             }
         });
@@ -422,7 +422,7 @@ public class SettingsFragment extends Fragment {
                     Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(urlIntent);
                 } catch (ActivityNotFoundException e) {
-                    CapsuleToast.showInfo(getActivity(), "No browser app found to open link");
+                    CapsuleToast.showInfo(getActivity(), "未找到可用于打开链接的浏览器");
                 }
             }
         });
@@ -453,7 +453,7 @@ public class SettingsFragment extends Fragment {
                 else {
                     binding.screenOffAutoKill.setChecked(false);
                     binding.scheduledAutoKill.setChecked(false);
-                    CapsuleToast.showInfo(getActivity(), "Notification permission is required to keep the auto killer service alive");
+                    CapsuleToast.showInfo(getActivity(), "需要通知权限才能让自动清理服务保持运行");
                 }
             });
 
@@ -469,9 +469,9 @@ public class SettingsFragment extends Fragment {
                             String message = "";
                             try {
                                 BackupManager.writeBackup(appContext, uri);
-                                message = "Backup saved successfully";
+                                message = "备份已保存";
                             } catch (Exception e) {
-                                message = "Backup failed: " + e.getMessage();
+                                message = "备份失败：" + e.getMessage();
                             } finally {
                                 String finalMessage = message;
                                 App.handler.post(new Runnable() {

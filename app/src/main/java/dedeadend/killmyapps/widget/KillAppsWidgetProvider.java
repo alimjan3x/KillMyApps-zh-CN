@@ -12,7 +12,7 @@ public class KillAppsWidgetProvider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "Ready to Kill";
+        return "准备就绪";
     }
 
     @Override

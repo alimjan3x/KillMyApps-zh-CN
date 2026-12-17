@@ -10,7 +10,7 @@ public class SleepTileService extends BaseTileService {
 
     @Override
     protected String getIdleLabel() {
-        return "Sleep";
+        return "息屏";
     }
 
     @Override

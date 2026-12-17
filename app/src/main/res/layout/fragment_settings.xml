@@ -32,7 +32,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Application Theme"
+                    android:text="应用主题"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -46,7 +46,7 @@
                         android:id="@+id/auto_theme"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Auto"
+                        android:text="跟随系统"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -54,7 +54,7 @@
                         android:id="@+id/light_theme"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Light"
+                        android:text="浅色"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -62,7 +62,7 @@
                         android:id="@+id/dark_theme"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Dark"
+                        android:text="深色"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </RadioGroup>
@@ -89,7 +89,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Killer Engine"
+                    android:text="执行引擎"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -129,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="8dp"
                     android:justificationMode="inter_word"
-                    android:text="Note: Shizuku+ is still standard Shizuku under the hood. It uses an AIDL UserService for higher stability and better compatibility with modified Shizuku builds."
+                    android:text="提示：Shizuku+ 本质上仍是标准 Shizuku，只是通过 AIDL UserService 运行，稳定性更高，对修改版 Shizuku 的兼容性也更好。"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -155,7 +155,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Kill Level"
+                    android:text="清理强度"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -169,7 +169,7 @@
                         android:id="@+id/kill_level_soft"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Soft (hibernate + keep notifications)"
+                        android:text="温和（休眠，保留通知）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -177,7 +177,7 @@
                         android:id="@+id/kill_level_deep"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Deep (default full stop)"
+                        android:text="深度（默认，彻底停止）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -185,7 +185,7 @@
                         android:id="@+id/kill_level_killer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Killer (deeper than deep + clear recents)"
+                        android:text="彻底（比深度更彻底，并清除最近任务）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </RadioGroup>
@@ -195,7 +195,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="8dp"
                     android:justificationMode="inter_word"
-                    android:text="Note: Apps killed in Soft level will appear again in the running apps list. This is normal behavior since they are not completely dead."
+                    android:text="提示：用「温和」级别清理的应用会重新出现在运行应用列表中。这是正常现象，因为它们并未被完全结束。"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -221,7 +221,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Source Mode"
+                    android:text="应用来源"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -235,7 +235,7 @@
                         android:id="@+id/user_mode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="User (only load user installed apps)"
+                        android:text="用户应用（仅加载用户安装的应用）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -243,7 +243,7 @@
                         android:id="@+id/launcher_mode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Launcher (only load launchable apps)"
+                        android:text="启动器应用（仅加载有启动图标的应用）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -251,7 +251,7 @@
                         android:id="@+id/system_mode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="System (load all apps)"
+                        android:text="系统应用（加载全部应用）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </RadioGroup>
@@ -278,7 +278,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Selection Mode"
+                    android:text="选择模式"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -292,7 +292,7 @@
                         android:id="@+id/exclude_mode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Exclude (don't kill selected apps)"
+                        android:text="排除（不清理所选应用）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -300,7 +300,7 @@
                         android:id="@+id/include_mode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Include (only kill selected apps)"
+                        android:text="仅清理（只清理所选应用）"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </RadioGroup>
@@ -327,7 +327,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Hide Critical Apps"
+                    android:text="隐藏关键应用"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -336,7 +336,7 @@
                     android:id="@+id/hide_kill_my_apps"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide KillMyApps app"
+                    android:text="隐藏 KillMyApps 自身"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -344,7 +344,7 @@
                     android:id="@+id/hide_default_launcher"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide default Launcher app"
+                    android:text="隐藏默认桌面"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -352,7 +352,7 @@
                     android:id="@+id/hide_default_alarm"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide default Alarm app"
+                    android:text="隐藏默认闹钟"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -360,7 +360,7 @@
                     android:id="@+id/hide_default_keyboard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide default Keyboard app"
+                    android:text="隐藏默认输入法"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -368,7 +368,7 @@
                     android:id="@+id/hide_default_dialer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide default Dialer app"
+                    android:text="隐藏默认拨号"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -376,7 +376,7 @@
                     android:id="@+id/hide_default_sms"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide default SMS app"
+                    android:text="隐藏默认短信"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -384,7 +384,7 @@
                     android:id="@+id/hide_critical_system_apps"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide critical system apps"
+                    android:text="隐藏关键系统应用"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -410,7 +410,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="List UI"
+                    android:text="列表显示"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -419,7 +419,7 @@
                     android:id="@+id/show_pkgname"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Show apps package name"
+                    android:text="显示应用包名"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -427,7 +427,7 @@
                     android:id="@+id/show_scroll_animation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Show fancy list animation"
+                    android:text="显示列表动画"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -435,7 +435,7 @@
                     android:id="@+id/click_to_app_info"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Tap on apps to open app info settings"
+                    android:text="点击应用打开应用信息"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -443,7 +443,7 @@
                     android:id="@+id/long_click_to_menu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Tap and hold on apps to copy package name"
+                    android:text="长按应用复制包名"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -470,7 +470,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Auto Killer"
+                    android:text="自动清理"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -479,7 +479,7 @@
                     android:id="@+id/screen_off_auto_kill"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Auto kill on screen lock"
+                    android:text="锁屏时自动清理"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -497,7 +497,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
-                        android:text="Delay: 5 Minutes"
+                        android:text="延迟：5 分钟"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -515,7 +515,7 @@
                     android:id="@+id/scheduled_auto_kill"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Auto kill at scheduled time"
+                    android:text="定时自动清理"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -535,7 +535,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
-                        android:text="Around: 3:30"
+                        android:text="约 3:30"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -554,7 +554,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="8dp"
                     android:justificationMode="inter_word"
-                    android:text="WARNING: Auto kill forcibly closes background apps without confirmation, which can cause unsaved data loss, broken downloads ,or other related problems. Please use this feature with caution."
+                    android:text="警告：自动清理会在未经确认的情况下强制关闭后台应用，可能导致未保存的数据丢失、下载中断等问题。请谨慎使用此功能。"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -578,7 +578,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:text="Backup &amp; Restore"
+                    android:text="备份与恢复"
                     android:textColor="@color/purple_400"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -588,7 +588,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="8dp"
                     android:justificationMode="inter_word"
-                    android:text="Export your Settings and app Selection to local storage, or restore them from an existing backup."
+                    android:text="将设置和应用选择导出到本地存储，或从已有备份中恢复。"
                     android:textSize="13sp" />
 
                 <LinearLayout
@@ -604,7 +604,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginRight="8dp"
                         android:layout_weight="1"
-                        android:text="Backup"
+                        android:text="备份"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -615,7 +615,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="8dp"
                         android:layout_weight="1"
-                        android:text="Restore"
+                        android:text="恢复"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -666,7 +666,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="Developed by DeDeadend"
+                    android:text="由 DeDeadend 开发"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 

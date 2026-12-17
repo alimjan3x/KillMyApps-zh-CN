@@ -12,6 +12,9 @@
 
 # ❄️ KillMyApps
 
+> **简体中文汉化版（非官方）**
+> 本仓库是 [dedeadend/KillMyApps](https://github.com/dedeadend/KillMyApps) v1.7（commit `ac97edd`）的简体中文汉化版，界面文案全部译为简体中文并重新签名打包，功能与上游一致。汉化改动说明见 [简体中文汉化说明](#-简体中文汉化说明)。
+
 KillMyApps is an Android utility for terminating running applications through **Root** or **Shizuku**. It helps extend battery life, improve gaming performance, and free up system resources. **It also helps reduce intrusive notifications, unwanted background activity, tracking and telemetry**.
 
 > [!IMPORTANT]
@@ -109,6 +112,16 @@ KillMyApps is one of the **DeDeadend** projects:
     <img src="https://img.shields.io/static/v1?message=Profile&logo=telegram&label=&color=000000&logoColor=white&labelColor=&style=for-the-badge" height="30" alt="DeDeadend Telegram Profile" />
   </a>
 </div>
+
+
+## 🇨🇳 简体中文汉化说明
+
+- **汉化基线**：上游 `dedeadend/KillMyApps` v1.7（commit `ac97edd`），仅修改界面文案，不改动清理逻辑。
+- **汉化范围**（38 个文件，约 180 处文案）：主界面与搜索提示、设置页全部选项与说明、首次启动授权弹窗、备份/恢复预览对话框、Toast 与错误提示、通知栏与通知渠道、快捷设置磁贴、桌面小组件、启动器快捷方式、应用清单中的组件标签。
+- **保留原文**：应用名 `KillMyApps`、`Root`、`Shizuku`、`Shizuku+` 以及作者 `DeDeadend` 署名。
+- **构建方式**：JDK 21 + Android SDK（compileSdk 37），执行 `./gradlew :app:assembleRelease`，使用自签名证书签名。
+- **安装提示**：自签名 APK 与官方版签名不同，**无法覆盖安装**，请先卸载官方版（可先在应用内备份应用名单，安装后再恢复）。清理功能仍需 **Root** 或 **Shizuku**。
+- **开源协议**：本项目沿用 GPL-3.0，原始代码版权归 [DeDeadend](https://github.com/dedeadend) 所有，汉化部分同样以 GPL-3.0 发布。
 
 
 ## ⚖️ License

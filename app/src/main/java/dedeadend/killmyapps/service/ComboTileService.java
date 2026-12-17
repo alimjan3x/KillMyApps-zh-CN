@@ -10,7 +10,7 @@ public class ComboTileService extends BaseTileService {
 
     @Override
     protected String getIdleLabel() {
-        return "Kill + Sleep";
+        return "清理并息屏";
     }
 
     @Override

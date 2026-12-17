@@ -12,7 +12,7 @@ public class MultiWidget2Provider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "KILLABLE APPS";
+        return "可清理应用";
     }
 
     @Override

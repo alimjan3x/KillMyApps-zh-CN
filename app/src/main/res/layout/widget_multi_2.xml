@@ -32,7 +32,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="KILL + SLEEP"
+                android:text="清理 + 息屏"
                 android:textColor="#FFFFFFFF"
                 android:textSize="8sp"
                 android:textStyle="bold" />
@@ -55,7 +55,7 @@
                     android:id="@+id/widget_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="KILLABLE APPS"
+                    android:text="可清理应用"
                     android:textColor="#FFB9B5E7"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -114,7 +114,7 @@
                     android:id="@+id/widget_engine"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ROOT ENGINE"
+                    android:text="ROOT 引擎"
                     android:textColor="#FFBDB6E8"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -148,7 +148,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="KILL"
+                    android:text="清理"
                     android:textColor="#FFF4F1FF"
                     android:textSize="8sp"
                     android:textStyle="bold" />
@@ -174,7 +174,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="SLEEP"
+                    android:text="息屏"
                     android:textColor="#FFF4F1FF"
                     android:textSize="8sp"
                     android:textStyle="bold" />

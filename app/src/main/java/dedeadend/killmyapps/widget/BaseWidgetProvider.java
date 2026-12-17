@@ -252,17 +252,17 @@ public abstract class BaseWidgetProvider extends AppWidgetProvider {
 
     private String getEngineLabel() {
         if (App.settings == null)
-            return "ENGINE NOT SET";
+            return "未设置引擎";
 
         switch (App.settings.getInt(App.KILLER_MODE, 1)) {
             case 1:
-                return "ROOT ENGINE";
+                return "ROOT 引擎";
             case 2:
-                return "SHIZUKU ENGINE";
+                return "SHIZUKU 引擎";
             case 3:
-                return "SHIZUKU+ ENGINE";
+                return "SHIZUKU+ 引擎";
             default:
-                return "ENGINE NOT SET";
+                return "未设置引擎";
         }
     }
 }

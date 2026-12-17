@@ -42,10 +42,10 @@ public class BackupPreviewDialogFragment extends DialogFragment {
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         binding = DialogBackupPreviewBinding.inflate(getLayoutInflater());
         return new AlertDialog.Builder(requireContext())
-                .setTitle("Restore backup")
+                .setTitle("恢复备份")
                 .setView(binding.getRoot())
-                .setNegativeButton("Cancel", (dialog, which) -> dismiss())
-                .setPositiveButton("Restore", null)
+                .setNegativeButton("取消", (dialog, which) -> dismiss())
+                .setPositiveButton("恢复", null)
                 .create();
     }
 
@@ -74,11 +74,11 @@ public class BackupPreviewDialogFragment extends DialogFragment {
         if (binding == null || loadingStarted)
             return;
         loadingStarted = true;
-        showLoading("Reading and checking backup...");
+        showLoading("正在读取并校验备份…");
         Bundle args = getArguments();
         String uriString = args != null ? args.getString(ARG_BACKUP_URI) : null;
         if (uriString == null) {
-            showError("No backup file was selected.");
+            showError("未选择备份文件。");
             return;
         }
         Uri backupUri = Uri.parse(uriString);
@@ -90,10 +90,10 @@ public class BackupPreviewDialogFragment extends DialogFragment {
             try {
                 loadedBackup = BackupManager.readBackup(appContext, backupUri);
                 if (loadedBackup == null)
-                    error = "Could not read this backup file.";
+                    error = "无法读取此备份文件。";
             } catch (Exception e) {
                 error = e.getMessage() == null
-                        ? "Could not read this backup file."
+                        ? "无法读取此备份文件。"
                         : e.getMessage();
             }
             BackupManager.BackupData finalBackup = loadedBackup;
@@ -129,8 +129,8 @@ public class BackupPreviewDialogFragment extends DialogFragment {
         binding.backupPreviewAppVersion.setText(backup.getAppVersion());
         binding.backupPreviewSelectionMode.setText(
                 backup.getSelectionMode() == 0
-                        ? "Exclude selected apps"
-                        : "Include selected apps only"
+                        ? "排除所选应用"
+                        : "仅包含所选应用"
         );
         binding.backupPreviewPackageCount.setText(String.valueOf(backup.getPackageCount()));
         binding.backupPreviewSettingsCount.setText(String.valueOf(backup.getSettingsCount()));
@@ -171,7 +171,7 @@ public class BackupPreviewDialogFragment extends DialogFragment {
             dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
         }
 
-        showLoading("Restoring Selection and Settings...");
+        showLoading("正在恢复选择与设置…");
         Context appContext = requireContext().getApplicationContext();
         BackupManager.BackupData selectedBackup = backupData;
 
@@ -181,7 +181,7 @@ public class BackupPreviewDialogFragment extends DialogFragment {
                 BackupManager.restoreBackup(appContext, selectedBackup);
             } catch (Exception e) {
                 error = e.getMessage() == null
-                        ? "Could not restore this backup."
+                        ? "无法恢复此备份。"
                         : e.getMessage();
             }
             String finalError = error;
@@ -203,7 +203,7 @@ public class BackupPreviewDialogFragment extends DialogFragment {
                 }
                 Bundle result = new Bundle();
                 getParentFragmentManager().setFragmentResult(RESULT_KEY, result);
-                Toast.makeText(appContext, "Backup restored successfully", Toast.LENGTH_LONG).show();
+                Toast.makeText(appContext, "备份恢复成功", Toast.LENGTH_LONG).show();
                 dismiss();
             });
         });

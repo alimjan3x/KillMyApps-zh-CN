@@ -12,7 +12,7 @@ public class SleepWidget1x1Provider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "SLEEP";
+        return "息屏";
     }
 
     @Override

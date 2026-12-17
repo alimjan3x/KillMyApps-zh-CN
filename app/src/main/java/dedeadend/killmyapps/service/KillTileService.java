@@ -11,7 +11,7 @@ public class KillTileService extends BaseTileService {
 
     @Override
     protected String getIdleLabel() {
-        return "Kill Apps";
+        return "清理应用";
     }
 
     @Override

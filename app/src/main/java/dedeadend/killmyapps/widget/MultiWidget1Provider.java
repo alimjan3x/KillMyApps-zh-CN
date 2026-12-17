@@ -12,7 +12,7 @@ public class MultiWidget1Provider extends BaseWidgetProvider {
 
     @Override
     protected String getIdleStatus() {
-        return "TARGETS";
+        return "目标应用";
     }
 
     @Override

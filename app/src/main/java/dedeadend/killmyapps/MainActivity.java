@@ -96,9 +96,9 @@ public class MainActivity extends AppCompatActivity {
                     String url = "https://nowpayments.io/donation/dedeadend/";
                     Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(urlIntent);
-                    CapsuleToast.showInfo(navHostFragment.getActivity(), "Thank You");
+                    CapsuleToast.showInfo(navHostFragment.getActivity(), "感谢支持！");
                 } catch (ActivityNotFoundException e) {
-                    CapsuleToast.showInfo(navHostFragment.getActivity(), "No browser app found to open link");
+                    CapsuleToast.showInfo(navHostFragment.getActivity(), "未找到可用于打开链接的浏览器");
                 }
             }
         });
