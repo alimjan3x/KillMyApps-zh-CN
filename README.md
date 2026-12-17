@@ -116,6 +116,7 @@ KillMyApps is one of the **DeDeadend** projects:
 
 ## 🇨🇳 简体中文汉化说明
 
+- **下载安装**：见 [Releases](https://github.com/alimjan3x/KillMyApps-zh-CN/releases/latest)，文件 `KillMyApps-v1.7-zh-CN.apk`（约 2.3 MB，已签名）。
 - **汉化基线**：上游 `dedeadend/KillMyApps` v1.7（commit `ac97edd`），仅修改界面文案，不改动清理逻辑。
 - **汉化范围**（38 个文件，约 180 处文案）：主界面与搜索提示、设置页全部选项与说明、首次启动授权弹窗、备份/恢复预览对话框、Toast 与错误提示、通知栏与通知渠道、快捷设置磁贴、桌面小组件、启动器快捷方式、应用清单中的组件标签。
 - **保留原文**：应用名 `KillMyApps`、`Root`、`Shizuku`、`Shizuku+` 以及作者 `DeDeadend` 署名。
