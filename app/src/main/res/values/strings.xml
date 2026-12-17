@@ -148,4 +148,11 @@
     <string name="language_system">跟随系统</string>
     <string name="language_zh">简体中文</string>
     <string name="language_ug">ئۇيغۇرچە</string>
+    <string name="credit_localizer">简体中文汉化与维吾尔语本地化：alimjan3x</string>
+    <string name="donate_wechat_desc">微信收款二维码</string>
+    <string name="donate_wechat_hint">请使用微信扫一扫捐赠</string>
+    <string name="donate_qr_save_hint">点击二维码可保存到相册</string>
+    <string name="donate_qr_saved">二维码已保存到相册，请使用微信扫一扫捐赠</string>
+    <string name="donate_qr_save_failed">保存失败，请检查存储权限后重试</string>
+    <string name="donate_perm_denied">未授予存储权限，无法保存二维码</string>
 </resources>

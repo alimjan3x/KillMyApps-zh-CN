@@ -728,8 +728,22 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/credit_localizer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingVertical="6dp"
+                    android:text="@string/credit_localizer"
+                    android:textSize="13sp" />
+
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_marginTop="4dp"
                     android:gravity="center"
                     android:text="@string/app_version"
                     android:textSize="13sp"

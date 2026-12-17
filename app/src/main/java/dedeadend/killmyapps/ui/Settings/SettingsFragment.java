@@ -437,6 +437,19 @@ public class SettingsFragment extends Fragment {
             }
         });
 
+        binding.creditLocalizer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    String url = "https://github.com/alimjan3x/KillMyApps-zh-CN";
+                    Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    startActivity(urlIntent);
+                } catch (ActivityNotFoundException e) {
+                    CapsuleToast.showInfo(getActivity(), getString(R.string.browser_not_found));
+                }
+            }
+        });
+
         binding.telegram.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

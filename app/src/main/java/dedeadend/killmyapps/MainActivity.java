@@ -2,11 +2,8 @@ package dedeadend.killmyapps;
 
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -30,7 +27,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import dedeadend.killmyapps.databinding.ActivityMainBinding;
-import dedeadend.killmyapps.util.CapsuleToast;
+import dedeadend.killmyapps.ui.DonateDialogFragment;
 import dedeadend.killmyapps.util.UyghurFont;
 
 public class MainActivity extends AppCompatActivity {
@@ -107,14 +104,7 @@ public class MainActivity extends AppCompatActivity {
                 v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(200L).withEndAction(() ->
                         v.animate().scaleX(1f).scaleY(1f).setDuration(200L).start()
                 ).start();
-                try {
-                    String url = "https://nowpayments.io/donation/dedeadend/";
-                    Intent urlIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                    startActivity(urlIntent);
-                    CapsuleToast.showInfo(navHostFragment.getActivity(), getString(R.string.main_thanks));
-                } catch (ActivityNotFoundException e) {
-                    CapsuleToast.showInfo(navHostFragment.getActivity(), getString(R.string.browser_not_found));
-                }
+                new DonateDialogFragment().show(getSupportFragmentManager(), "donate");
             }
         });
     }
